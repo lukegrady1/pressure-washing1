@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — dark industrial "raw power" */
+  --color-coal: #101214;
+  --color-coal-800: #1a1d20;
+  --color-coal-700: #24282c;
+  --color-steel: #9ba3ab;
+  --color-white: #f4f6f7;
+  --color-volt: #d7ff3e;
+  --color-volt-dim: #a8c92f;
+  --color-blast: #2ea8ff;
+  --color-danger: #ff5c39;
+
+  /* Fonts (next/font supplies the CSS vars) */
+  --font-display: var(--font-archivo-black);
+  --font-sans: var(--font-inter-tight);
+
+  /* Radius scale */
+  --radius-sharp: 4px;
+  --radius-card: 8px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-coal);
+}
+
+body {
+  background-color: var(--color-coal);
+  color: var(--color-steel);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display type defaults */
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+/* Volt focus ring across all interactive elements */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-volt);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Honor reduced-motion globally as a safety net */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Thin volt accent rule used beneath section headings */
+.volt-rule {
+  width: 48px;
+  height: 3px;
+  background-color: var(--color-volt);
+}
